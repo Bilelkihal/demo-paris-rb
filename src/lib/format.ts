@@ -30,12 +30,29 @@ export function formatNumber(n: number): string {
   return new Intl.NumberFormat("en").format(n);
 }
 
-/** Status → badge classes, built only from semantic + chart tokens. */
-export const statusBadgeClass: Record<EventStatus, string> = {
-  live: "border-transparent bg-chart-1/15 text-chart-1",
-  upcoming: "border-transparent bg-chart-2/15 text-chart-2",
-  ended: "border-transparent bg-muted text-muted-foreground",
-  draft: "border-transparent bg-chart-4/15 text-chart-4",
+/** Status → text color, for the editorial mono status label + its dot. */
+export const statusTextClass: Record<EventStatus, string> = {
+  live: "text-chart-1",
+  upcoming: "text-chart-2",
+  ended: "text-muted-foreground",
+  draft: "text-chart-4",
+};
+
+/** Accent (1-5) → solid chart color, for ticket accent bars/rules. */
+export const accentBar: Record<number, string> = {
+  1: "bg-chart-1",
+  2: "bg-chart-2",
+  3: "bg-chart-3",
+  4: "bg-chart-4",
+  5: "bg-chart-5",
+};
+
+export const accentText: Record<number, string> = {
+  1: "text-chart-1",
+  2: "text-chart-2",
+  3: "text-chart-3",
+  4: "text-chart-4",
+  5: "text-chart-5",
 };
 
 /**
