@@ -1,65 +1,107 @@
-import Image from "next/image";
+import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { ArrowRight, CalendarClock, CalendarDays, Users } from "lucide-react";
+import { events, speakers } from "@/lib/mock-data";
+import { PageHeader } from "@/components/page-header";
+import { StatusBadge } from "@/components/status-badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { buttonVariants } from "@/components/ui/button";
+import { accentCover, formatDateRange, formatNumber } from "@/lib/format";
+import { cn } from "@/lib/utils";
 
-export default function Home() {
+export default function DashboardPage() {
+  const t = useTranslations("dashboard");
+
+  const upcoming = events
+    .filter((e) => e.status === "upcoming")
+    .sort((a, b) => (a.startDate < b.startDate ? -1 : 1));
+  const totalRegistered = events.reduce((sum, e) => sum + e.registered, 0);
+
+  const stats = [
+    { key: "events", value: events.length, icon: CalendarDays },
+    { key: "upcoming", value: upcoming.length, icon: CalendarClock },
+    { key: "speakers", value: speakers.length, icon: Users },
+    { key: "attendees", value: totalRegistered, icon: Users },
+  ] as const;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <PageHeader title={t("title")} subtitle={t("subtitle")} />
+
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {stats.map((stat) => {
+          const Icon = stat.icon;
+          return (
+            <Card key={stat.key}>
+              <CardContent className="flex items-center gap-4">
+                <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+                  <Icon className="size-5" />
+                </span>
+                <div className="min-w-0">
+                  <div className="font-heading text-2xl font-bold tabular-nums">
+                    {formatNumber(stat.value)}
+                  </div>
+                  <div className="truncate text-xs text-muted-foreground">
+                    {t(`stats.${stat.key}`)}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+
+      <div className="mt-10 mb-4 flex items-end justify-between">
+        <div>
+          <h2 className="font-heading text-lg font-semibold">
+            {t("upcomingTitle")}
+          </h2>
+          <p className="text-sm text-muted-foreground">{t("upcomingSubtitle")}</p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <Link
+          href="/events"
+          className={buttonVariants({ variant: "ghost", size: "sm" })}
+        >
+          {t("viewAll")}
+          <ArrowRight className="size-4" />
+        </Link>
+      </div>
+
+      {upcoming.length === 0 ? (
+        <Card>
+          <CardContent className="py-10 text-center text-sm text-muted-foreground">
+            {t("emptyUpcoming")}
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {upcoming.slice(0, 3).map((event) => (
+            <Link key={event.id} href={`/events/${event.slug}`} className="group">
+              <Card className="h-full overflow-hidden pt-0 transition-shadow group-hover:shadow-md">
+                <div
+                  className={cn(
+                    "h-24 bg-gradient-to-br",
+                    accentCover[event.accent],
+                  )}
+                />
+                <CardHeader>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-medium text-muted-foreground">
+                      {event.track}
+                    </span>
+                    <StatusBadge status={event.status} />
+                  </div>
+                  <CardTitle className="font-heading">{event.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="text-sm text-muted-foreground">
+                  <div>{formatDateRange(event.startDate, event.endDate)}</div>
+                  <div>{event.location}</div>
+                </CardContent>
+              </Card>
+            </Link>
+          ))}
         </div>
-      </main>
-    </div>
+      )}
+    </>
   );
 }

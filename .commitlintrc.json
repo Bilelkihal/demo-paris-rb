@@ -1,0 +1,16 @@
+{
+  "extends": ["@commitlint/config-conventional"],
+  "rules": {
+    "type-enum": [
+      2,
+      "always",
+      ["feat", "fix", "refactor", "style", "chore", "docs", "test", "perf"]
+    ],
+    "scope-enum": [
+      2,
+      "always",
+      ["events", "speakers", "dashboard", "layout", "api", "i18n", "ui", "design"]
+    ],
+    "subject-case": [0]
+  }
+}

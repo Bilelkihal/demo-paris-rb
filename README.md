@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DevConf — Designer Workflow Demo
 
-## Getting Started
+A small but real conference-management app (events, speakers, dashboard) that exists to **demonstrate the Designer Workflow**: a designer uses Claude Code to build UI **directly in the production codebase** — real components, real tokens, real conventions — instead of drawing a throwaway mockup in Figma.
 
-First, run the development server:
+The mockup is no longer a disposable artifact. **What you see here is already the final interface code.**
+
+## The stack
+
+| Concern | Choice | Why |
+| --- | --- | --- |
+| Framework | **Next.js (App Router) + TypeScript** | One repo, serverless, deploys free |
+| Design system | **shadcn/ui** (Base UI preset) + Tailwind v4 | Installed via CLI, semantic tokens only |
+| Mock backend | **Route Handlers** (`src/app/api/**`) | Serverless functions on Vercel — no server to pay for |
+| i18n | **next-intl** | Every string via `t()` |
+| Deploy | **GitLab → Vercel (Hobby, free)** | A preview URL per branch on every push |
+
+There is no separate backend to host. The API routes return the same
+`{ data, meta: { pagination } }` envelope a real API would — so the front is
+developed against a real HTTP response, and the data contract is documented for
+whoever wires up the real logic later.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build + typecheck
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## What's in here
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+  app/
+    page.tsx              Dashboard (server component, overview)
+    events/page.tsx       Events list — filters, loading, empty, error states
+    events/[id]/page.tsx  Event detail — fetches event + related speakers
+    speakers/page.tsx     Speakers grid — search
+    api/                  Mock Route Handlers (the "data contract")
+  components/
+    ui/                   shadcn components (CLI-generated, never hand-written)
+    layout/app-shell.tsx  Sidebar + responsive nav + theme toggle
+  lib/
+    types.ts  mock-data.ts  api.ts  format.ts
+messages/en.json          All UI copy
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## The workflow this demonstrates
 
-## Learn More
+The `.claude/commands/` folder holds the encoded workflow — the discipline is in
+the skill files, not in anyone's head:
 
-To learn more about Next.js, take a look at the following resources:
+| Command | What it does |
+| --- | --- |
+| `/design-project-start design-x` | Saves WIP, updates `main`, creates a `design-*` branch (refuses non-`design` names) |
+| `/design <what to build>` | Builds UI: reads existing views first, DS via CLI, mock Route Handler, i18n, all states |
+| `/checkpoint` | Auto-commits with a message conforming to `.commitlintrc.json` |
+| `/publish` | Pushes once → Vercel CI/CD → per-branch preview URL |
+| `/design-summary` | Product-focused summary of the branch vs `main`, for handoff |
+| `/design-switch` | Switch between in-progress `design-*` branches |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Typical loop
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+/design-project-start design-sponsors
+"Add a sponsors page with a table and an empty state"   → /design
+/checkpoint
+/publish        → https://design-sponsors-<project>.vercel.app
+/design-summary → paste into the merge request
+```
 
-## Deploy on Vercel
+## Deploying preview environments (free)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repo to GitLab.
+2. Import it in Vercel (Hobby plan — free, personal/non-commercial).
+3. Vercel auto-detects Next.js. Every branch push then gets its own preview URL —
+   no config, no server bill. (You must be the commit author for Hobby-team
+   deploys to fire.)

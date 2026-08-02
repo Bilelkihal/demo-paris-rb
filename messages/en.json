@@ -1,0 +1,93 @@
+{
+  "app": {
+    "name": "DevConf",
+    "tagline": "Run better developer conferences"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "events": "Events",
+    "speakers": "Speakers",
+    "toggleTheme": "Toggle theme",
+    "openMenu": "Open menu"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "A snapshot of your conference program.",
+    "stats": {
+      "events": "Events",
+      "upcoming": "Upcoming",
+      "speakers": "Speakers",
+      "attendees": "Registered attendees"
+    },
+    "upcomingTitle": "Next up",
+    "upcomingSubtitle": "Events opening their doors soon.",
+    "viewAll": "View all events",
+    "emptyUpcoming": "No upcoming events scheduled."
+  },
+  "events": {
+    "title": "Events",
+    "subtitle": "Every conference edition, in one place.",
+    "new": "New event",
+    "searchPlaceholder": "Search events…",
+    "filterStatus": "Status",
+    "allStatuses": "All statuses",
+    "count": "{count, plural, =0 {No events} one {# event} other {# events}}",
+    "status": {
+      "upcoming": "Upcoming",
+      "live": "Live",
+      "ended": "Ended",
+      "draft": "Draft"
+    },
+    "format": {
+      "in_person": "In person",
+      "online": "Online",
+      "hybrid": "Hybrid"
+    },
+    "table": {
+      "name": "Event",
+      "date": "Date",
+      "location": "Location",
+      "format": "Format",
+      "attendees": "Attendees",
+      "status": "Status"
+    },
+    "empty": {
+      "title": "No events match your filters",
+      "description": "Try clearing the search or picking a different status.",
+      "reset": "Clear filters"
+    },
+    "error": {
+      "title": "Couldn't load events",
+      "description": "Something went wrong while reaching the API.",
+      "retry": "Try again"
+    }
+  },
+  "eventDetail": {
+    "back": "Back to events",
+    "notFound": "Event not found",
+    "notFoundDescription": "This event may have been removed or never existed.",
+    "aboutTitle": "About this event",
+    "detailsTitle": "Details",
+    "when": "When",
+    "where": "Where",
+    "format": "Format",
+    "track": "Track",
+    "capacity": "Capacity",
+    "capacityValue": "{registered} / {capacity} registered",
+    "speakersTitle": "Speakers",
+    "noSpeakers": "No speakers announced yet."
+  },
+  "speakers": {
+    "title": "Speakers",
+    "subtitle": "The people bringing the talks to life.",
+    "searchPlaceholder": "Search speakers…",
+    "talksCount": "{count, plural, one {# talk} other {# talks}}",
+    "empty": {
+      "title": "No speakers found",
+      "description": "No speaker matches your search."
+    }
+  },
+  "common": {
+    "loading": "Loading…"
+  }
+}
