@@ -14,6 +14,7 @@ import { useState } from "react";
 const navItems = [
   { href: "/", key: "dashboard", exact: true },
   { href: "/events", key: "events", exact: false },
+  { href: "/schedule", key: "schedule", exact: false },
   { href: "/speakers", key: "speakers", exact: false },
 ] as const;
 

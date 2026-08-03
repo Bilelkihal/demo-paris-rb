@@ -6,6 +6,7 @@
   "nav": {
     "dashboard": "Dashboard",
     "events": "Events",
+    "schedule": "Schedule",
     "speakers": "Speakers",
     "toggleTheme": "Toggle theme",
     "openMenu": "Open menu"
@@ -72,6 +73,43 @@
     "capacityValue": "{registered} / {capacity} registered",
     "speakersTitle": "On the bill",
     "noSpeakers": "No speakers announced yet."
+  },
+  "schedule": {
+    "kicker": "The agenda",
+    "title": "Schedule",
+    "subtitle": "Every keynote, talk and break at our flagship edition.",
+    "viewEvent": "View event",
+    "dayTab": "Day {day}",
+    "allTracks": "All tracks",
+    "count": "{count, plural, =0 {No sessions} one {# session} other {# sessions}}",
+    "kind": {
+      "talk": "Talk",
+      "keynote": "Keynote",
+      "break": "Break"
+    },
+    "detail": {
+      "detailsTitle": "The details",
+      "day": "Day",
+      "time": "Time",
+      "stage": "Stage",
+      "track": "Track",
+      "speakersTitle": "Speaking"
+    },
+    "empty": {
+      "title": "No sessions match",
+      "description": "Try another day or clear the track filter.",
+      "reset": "Clear filter"
+    },
+    "noSchedule": {
+      "title": "No schedule published yet",
+      "description": "The agenda for the next flagship event isn't out. Check back soon.",
+      "cta": "Browse events"
+    },
+    "error": {
+      "title": "Couldn't load the schedule",
+      "description": "Something went wrong while reaching the API.",
+      "retry": "Try again"
+    }
   },
   "speakers": {
     "kicker": "The line-up",
