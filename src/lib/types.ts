@@ -30,6 +30,20 @@ export interface Event {
   speakerIds: string[];
 }
 
+/** Payload accepted by POST /api/events. The server fills in id, slug, accent,
+ *  registered and speakerIds — the rest comes from the create form. */
+export interface CreateEventInput {
+  title: string;
+  description: string;
+  status: EventStatus;
+  format: EventFormat;
+  track: string;
+  location: string;
+  startDate: string; // ISO
+  endDate: string; // ISO
+  capacity: number;
+}
+
 /** The response envelope every API route returns — mirrors our production API. */
 export interface Pagination {
   page: number;

@@ -55,6 +55,38 @@
       "title": "Couldn't load events",
       "description": "Something went wrong while reaching the API.",
       "retry": "Try again"
+    },
+    "create": {
+      "title": "Create event",
+      "description": "Issue a new ticket to the programme — you can refine the details later.",
+      "fields": {
+        "title": "Title",
+        "titlePlaceholder": "e.g. Frontier 2026",
+        "track": "Track",
+        "trackPlaceholder": "e.g. Web Platform",
+        "description": "Description",
+        "descriptionPlaceholder": "What's this edition about?",
+        "format": "Format",
+        "status": "Status",
+        "location": "Location",
+        "locationPlaceholder": "e.g. Lisbon, Portugal",
+        "startDate": "Starts",
+        "endDate": "Ends",
+        "capacity": "Capacity",
+        "capacityPlaceholder": "e.g. 500"
+      },
+      "errors": {
+        "title": "Give the event a title.",
+        "track": "Which track is this?",
+        "startDate": "Pick a start date.",
+        "endDate": "Pick an end date.",
+        "dateOrder": "The end date can't be before the start date."
+      },
+      "cancel": "Cancel",
+      "submit": "Create event",
+      "submitting": "Creating…",
+      "success": "{title} created.",
+      "error": "Couldn't create the event. Try again."
     }
   },
   "eventDetail": {
