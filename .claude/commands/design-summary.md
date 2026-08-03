@@ -5,6 +5,12 @@ allowed-tools: Bash
 
 Generate a product-focused summary of all changes made on the current branch compared to a base branch (default: `main`). The audience is the **product team** — focus on what changed for the user, the business logic, and the visual/UX design. Avoid mentioning routes, database schema, or infrastructure details. Component names are fine when they help identify a screen or feature.
 
+> **GitHub auth:** `gh` is not logged in on this machine. For any GitHub API operation (creating the merge request, fetching the preview URL), use the `GITHUB_TOKEN` stored in `.env.local` at the repo root:
+>
+> ```bash
+> GH_TOKEN=$(grep '^GITHUB_TOKEN=' .env.local | cut -d= -f2-) gh <command>
+> ```
+
 ## Step 1 — Determine branches
 
 Get the current branch and the base branch (use the argument if provided, otherwise `main`):
