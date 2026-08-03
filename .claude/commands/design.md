@@ -73,5 +73,5 @@ A data-driven screen must render: **loading** (skeletons), **empty**, **error** 
 Once the build passes, hand off through the workflow — never push manually:
 
 1. `/checkpoint` — commits with a Conventional-Commit message (`type(scope): subject`).
-2. `/publish` — pushes the branch; Vercel builds a preview automatically and gives it a URL.
+2. `/publish` — pushes the branch.
 3. `/design-summary` — product-facing summary for the merge request / handoff.
