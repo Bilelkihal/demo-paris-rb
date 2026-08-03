@@ -11,6 +11,17 @@ const monthDayFmt = new Intl.DateTimeFormat("en", {
   month: "short",
 });
 
+const utcMonthDayFmt = new Intl.DateTimeFormat("en", {
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
+});
+
+/** "24 Sep" for a date-only ISO string, immune to the viewer's timezone. */
+export function formatMonthDay(isoDate: string): string {
+  return utcMonthDayFmt.format(new Date(isoDate));
+}
+
 /** "24 Sep 2026" for a single day, "24–25 Sep 2026" for a multi-day range. */
 export function formatDateRange(startIso: string, endIso: string): string {
   const start = new Date(startIso);
@@ -65,6 +76,15 @@ export const accentCover: Record<number, string> = {
   3: "from-chart-3/25 to-chart-3/5",
   4: "from-chart-4/25 to-chart-4/5",
   5: "from-chart-5/25 to-chart-5/5",
+};
+
+/** Accent (1-5) → left rule on schedule session cards. */
+export const accentBorderL: Record<number, string> = {
+  1: "border-l-chart-1",
+  2: "border-l-chart-2",
+  3: "border-l-chart-3",
+  4: "border-l-chart-4",
+  5: "border-l-chart-5",
 };
 
 export const accentAvatar: Record<number, string> = {
