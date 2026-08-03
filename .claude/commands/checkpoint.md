@@ -23,22 +23,26 @@ git add -A
 
 ## Step 3 — Generate commit message
 
-Analyze the diff and status output from Step 1 to write a commit message that strictly follows the rules defined in `.commitlintrc.json` at the root of the project. Read that file to determine the allowed types, allowed scopes, and formatting constraints before generating the message.
+Analyze the diff and status from Step 1 and write a **Conventional Commits** message that satisfies `.commitlintrc.json` at the project root. Read that file first to get the allowed `type`s and `scope`s.
 
-Prefix the commit subject line with the current branch name (from Step 1) in the form `[<branch>] <message>`. Use the exact branch name returned by `git branch --show-current`.
+Format: `type(scope): subject`
+- `type` — one of the allowed types (`feat`, `fix`, `refactor`, `style`, `chore`, `docs`, `test`, `perf`).
+- `scope` — one of the allowed scopes (`events`, `speakers`, `dashboard`, `layout`, `api`, `i18n`, `ui`, `design`). Pick the one that best matches the changed area.
+- `subject` — short, imperative, no trailing period.
+
+Example: `feat(events): add sponsors table with empty state`
+
+Do **not** prefix the subject with the branch name and do **not** add a Jira/ticket line — both break this project's conventional-commit lint.
 
 ## Step 4 — Commit
 
-Run the commit using the generated message. Prefix the subject with the current branch name. Pass the message via a heredoc:
+Commit with the generated one-line message:
 
 ```bash
-git commit -m "$(cat <<'EOF'
-[<current-branch-name>] <generated commit message here>
-
-<Jira-ID: TICKET-123 — only include this line if a Jira ticket ID was mentioned in the conversation>
-EOF
-)"
+git commit -m "type(scope): subject"
 ```
+
+Only add a body when the change genuinely needs explanation; if so, pass it via a heredoc with a blank line after the subject.
 
 ## Step 5 — Report
 

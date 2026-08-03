@@ -1,5 +1,5 @@
 ---
-description: Summarize changes between the current branch and dev (or an optional base branch). Usage: /design-summary [base-branch]
+description: Summarize changes between the current branch and main (or an optional base branch). Usage: /design-summary [base-branch]
 allowed-tools: Bash
 ---
 
@@ -38,7 +38,12 @@ Bullet list of new capabilities, screens, or interactions the user now has acces
 Describe the visual and interaction design changes: layout shifts, new components, spacing/style updates, responsive behavior, animations, empty states, loading states. Group by screen or feature area if needed.
 
 ### User flows affected
-List the user journeys or flows that are changed or impacted by this branch. For each, briefly describe what changed in the flow (e.g. "Opening a training no longer navigates to a new page — it now opens an overlay").
+List the user journeys or flows that are changed or impacted by this branch. For each, briefly describe what changed in the flow (e.g. "Opening an event no longer navigates to a new page — it now opens an overlay").
+
+### For the developer handoff
+A short, separate note for the frontend developer who will wire this up:
+- The **preview URL** for this branch (so they can click through the real screens).
+- Which **mock Route Handlers** under `src/app/api/**` were added or changed — these document the exact data contract (`{ data, meta }`) the real backend must return. The developer replaces the mock with real logic; the UI and contract are already validated.
 
 ## Step 4 — Report
 

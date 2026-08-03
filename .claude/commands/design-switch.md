@@ -41,7 +41,7 @@ Before checking out, run:
 git status --porcelain
 ```
 
-If there are any unstaged or uncommitted changes, apply the `/checkpoint` skill to stage, commit, and push them before switching. Do not proceed to checkout until checkpoint is complete.
+If there are any unstaged or uncommitted changes, apply the `/checkpoint` skill to stage and commit them before switching (checkpoint commits only — it does not push). Do not proceed to checkout until checkpoint is complete.
 
 ## Step 5 — Checkout
 

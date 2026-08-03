@@ -27,6 +27,7 @@ ls src/app                         # see existing routes
 ls src/components/ui               # see installed DS components
 cat src/app/events/page.tsx        # reference: list page (filters, loading, empty, error)
 cat src/app/events/[id]/page.tsx   # reference: detail page (fetch one + related)
+cat src/components/ticket.tsx src/components/event-ticket.tsx  # ticket/badge design primitives
 cat src/lib/format.ts src/lib/api.ts src/lib/types.ts
 ```
 
@@ -37,7 +38,8 @@ cat src/lib/format.ts src/lib/api.ts src/lib/types.ts
 2. **Semantic + chart tokens only** — `bg-background`, `text-foreground`, `bg-primary text-primary-foreground`, `text-muted-foreground`, `bg-card`, `border`, `bg-chart-1…5`. **No raw hex, no arbitrary colors.** The DevConf palette is defined in `src/app/globals.css` — extend it there if a new semantic color is genuinely needed.
 3. **Never rebuild** `<button>`/`<input>`/`<select>`/custom modals — use the DS component.
 4. **Base UI polymorphism:** this preset's `Button`/`Trigger` use a **`render` prop**, not `asChild`. For a link styled as a button, use `buttonVariants(...)` on a `<Link>`. For a trigger wrapping a button, use `<SheetTrigger render={<Button .../>} />`.
-5. Dynamic Tailwind classes (e.g. `chart-${n}`) don't compile — map them explicitly (see `accentCover` / `accentAvatar` in `src/lib/format.ts`).
+5. Dynamic Tailwind classes (e.g. `chart-${n}`) don't compile — map them explicitly (see `accentBar` / `accentAvatar` in `src/lib/format.ts`).
+6. **Editorial "ticket-stub" design language — match it, don't reinvent it.** Headings use `font-display`, editorial accents use `font-serif`, and metadata uses the `.label` class (mono, uppercase, tracked). Build card-like surfaces from the shared primitives in `@/components/ticket` — `Ticket` (ink outline via `border-ticket-line`), `Perforation` (notched tear-line), `MonoLabel` — and render event status with `@/components/status-badge`. Colors come only from the palette + chart tokens in `src/app/globals.css` and the accent maps in `src/lib/format.ts`. Warm paper background, single vermilion accent, sharp corners — never introduce a different visual style.
 
 ### Step 3 — Mock the backend, don't fake the data layer
 
@@ -65,3 +67,11 @@ A data-driven screen must render: **loading** (skeletons), **empty**, **error** 
 - [ ] Every string via `t()`, keys added to `messages/en.json`.
 - [ ] Loading / empty / error / ready states all handled.
 - [ ] `npm run build` passes.
+
+## Step 6 — Ship it
+
+Once the build passes, hand off through the workflow — never push manually:
+
+1. `/checkpoint` — commits with a Conventional-Commit message (`type(scope): subject`).
+2. `/publish` — pushes the branch; Vercel builds a preview automatically and gives it a URL.
+3. `/design-summary` — product-facing summary for the merge request / handoff.
