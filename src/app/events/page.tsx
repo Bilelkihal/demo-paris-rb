@@ -2,12 +2,13 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { AlertCircle, CalendarPlus, Plus, Search } from "lucide-react";
+import { AlertCircle, CalendarPlus, Search } from "lucide-react";
 import { fetchEvents } from "@/lib/api";
 import type { Event } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { PageHeader } from "@/components/page-header";
 import { EventTicket } from "@/components/event-ticket";
+import { CreateEventDialog } from "@/components/create-event-dialog";
 import { Ticket, Perforation, MonoLabel } from "@/components/ticket";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -53,12 +54,7 @@ export default function EventsPage() {
         kicker={t("kicker")}
         title={t("title")}
         subtitle={t("subtitle")}
-        actions={
-          <Button>
-            <Plus className="size-4" />
-            {t("new")}
-          </Button>
-        }
+        actions={<CreateEventDialog onCreated={() => load(search, status)} />}
       />
 
       <div className="mb-8 space-y-4">

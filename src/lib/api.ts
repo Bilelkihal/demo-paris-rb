@@ -1,4 +1,4 @@
-import type { ApiResponse, Event, Speaker } from "./types";
+import type { ApiResponse, CreateEventInput, Event, Speaker } from "./types";
 
 // Thin client over our API routes. Every call goes over real HTTP and returns
 // the `{ data, meta }` envelope — exactly what the front will get from the
@@ -27,6 +27,20 @@ export function fetchEvents(query: EventQuery = {}) {
   if (query.perPage) params.set("perPage", String(query.perPage));
   const qs = params.toString();
   return get<Event[]>(`/api/events${qs ? `?${qs}` : ""}`);
+}
+
+export async function createEvent(
+  input: CreateEventInput,
+): Promise<ApiResponse<Event>> {
+  const res = await fetch("/api/events", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(input),
+  });
+  if (!res.ok) {
+    throw new Error(`Request to /api/events failed with ${res.status}`);
+  }
+  return res.json();
 }
 
 export function fetchEvent(idOrSlug: string) {
